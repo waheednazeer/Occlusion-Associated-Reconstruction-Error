@@ -1,5 +1,5 @@
 # Investigating Occlusion-Associated Reconstruction Error in Self-Supervised Crowd Anomaly Detection
-A simple explanation for classroom and peer presentation
+A simple explanation
 # Research in simple words
 This research investigates why an AI system may produce a high reconstruction error when analysing pedestrians in crowded surveillance videos. A high error is often treated as a possible sign of unusual behaviour. However, it may also happen because a person is partly hidden by another person or object. This visual blocking is called occlusion. The study examines whether visible person occlusion is associated with higher reconstruction error.
 # Research objective
@@ -26,19 +26,23 @@ Used group comparisons, regression models, sequence fixed-effects models, paired
 # Main findings
 The selected within-sequence comparisons generally showed higher reconstruction error for observations labelled as having person occlusion than for observations with no visible occlusion. However, the strength of statistical evidence differed across methods.
 Analysis	Estimated result	Statistical result
-Paired within-sequence analysis	+40.48% geometric mean MSE	Permutation p = 0.0215; Wilcoxon p = 0.0342
-Sequence fixed-effects model	+26.34% MSE	Sequence-clustered p = 0.0385
-Behaviour- and overlap-adjusted paired regression	+37.82% MSE	Not significant: p = 0.1488
-Only 8 of the 12 paired sequences showed a positive difference. The exact sign test was not significant (p = 0.3877). Therefore, the results suggest an association, but they do not show that occlusion always increases reconstruction error.
+Paired within-sequence analysis	+40.48% geometric mean MSE	
+Permutation p = 0.0215; Wilcoxon p = 0.0342
+Sequence fixed-effects model	+26.34% MSE	
+Sequence-clustered p = 0.0385
+Behaviour- and overlap-adjusted paired regression	+37.82% 
+MSE	Not significant: p = 0.1488
+Only 8 of the 12 paired sequences showed a positive difference. 
+The exact sign test was not significant (p = 0.3877). Therefore, the results suggest an association, but they do not show that occlusion always increases reconstruction error.
 # Why is the research important?
 The study highlights that a high reconstruction error does not automatically mean that a pedestrian is behaving abnormally. Visual obstruction may also be associated with the error. This is important when interpreting AI-based crowd anomaly detection results and when designing future systems that aim to reduce incorrect alerts.
 # Limitations
-•	Only one dataset, UCSD Ped2, was used.
-•	The manual annotation sample contained 120 selected observations and is not representative of overall occlusion prevalence.
-•	Manual occlusion labels involve visual judgement.
-•	Bounding-box overlap does not confirm which person is in front or how many pixels are actually hidden.
-•	The behavioural deviation score is a proxy, not verified ground-truth abnormal behaviour.
-•	The study did not implement a complete model that separately estimates occlusion-induced and behaviour-induced errors.
-•	The study did not demonstrate improved anomaly-detection accuracy or reduced false alarms.
+Only one dataset, UCSD Ped2, was used.
+The manual annotation sample contained 120 selected observations and is not representative of overall occlusion prevalence.
+Manual occlusion labels involve visual judgement.
+Bounding-box overlap does not confirm which person is in front or how many pixels are actually hidden.
+The behavioural deviation score is a proxy, not verified ground-truth abnormal behaviour.
+The study did not implement a complete model that separately estimates occlusion-induced and behaviour-induced errors.
+The study did not demonstrate improved anomaly-detection accuracy or reduced false alarms.
 # Future work
 Future research should use a larger annotation sample, multiple annotators, independent behavioural labels and pixel-level occlusion masks where possible. A controlled experiment should compare matched clear and occluded images. Researchers can then develop and test a model that separates occlusion-related and behaviour-related error components. Its performance should be evaluated on an untouched test set and, ideally, on additional datasets.
